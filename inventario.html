@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFit - Inventario</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9f1239',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="trophy">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div>
+                <h1>StockFit</h1>
+                <p class="text-xs text-gray-400 -mt-1">Sistema de Inventario</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="inventario.html" class="menu-item active">
+                <i class="fas fa-box"></i>
+                <span>Inventario</span>
+            </a>
+            <a href="usuarios.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-8 left-6 right-6">
+            <a href="index.html" class="menu-item text-red-400 hover:text-red-300">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="content">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Inventario</h1>
+                <p class="text-gray-500">Gestión completa de productos deportivos</p>
+            </div>
+            <button onclick="abrirModalProducto()" 
+                    class="btn-primary flex items-center gap-2 px-6 py-3">
+                <i class="fas fa-plus"></i>
+                Nuevo Producto
+            </button>
+        </div>
+
+        <!-- Barra de búsqueda -->
+        <div class="mb-8">
+            <div class="relative max-w-md">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input 
+                    type="text" 
+                    placeholder="Buscar por nombre, categoría o SKU..." 
+                    class="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+            </div>
+        </div>
+
+        <!-- Tabla de Inventario -->
+        <div class="table overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-900 text-white">
+                    <tr>
+                        <th class="px-6 py-5 text-left font-medium">SKU</th>
+                        <th class="px-6 py-5 text-left font-medium">Producto</th>
+                        <th class="px-6 py-5 text-left font-medium">Categoría</th>
+                        <th class="px-6 py-5 text-left font-medium">Precio</th>
+                        <th class="px-6 py-5 text-left font-medium">Stock</th>
+                        <th class="px-6 py-5 text-left font-medium">Estado</th>
+                        <th class="px-6 py-5 text-center font-medium">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-gray-700">
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-5 font-mono text-sm">NKE-BAL-001</td>
+                        <td class="px-6 py-5 font-medium">Balón de baloncesto</td>
+                        <td class="px-6 py-5">Baloncesto</td>
+                        <td class="px-6 py-5">$55.990</td>
+                        <td class="px-6 py-5">1 unidades</td>
+                        <td class="px-6 py-5">
+                            <span class="badge-bajo px-4 py-1 text-xs font-semibold rounded-full">Bajo</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <button class="text-blue-600 hover:text-blue-700 mr-4"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-600 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-5 font-mono text-sm">PM-ZAP-002</td>
+                        <td class="px-6 py-5 font-medium">Zapatillas Running PUMA</td>
+                        <td class="px-6 py-5">Running</td>
+                        <td class="px-6 py-5">$89.990</td>
+                        <td class="px-6 py-5">1 unidades</td>
+                        <td class="px-6 py-5">
+                            <span class="badge-bajo px-4 py-1 text-xs font-semibold rounded-full">Bajo</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <button class="text-blue-600 hover:text-blue-700 mr-4"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-600 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-5 font-mono text-sm">WL-RAQ-003</td>
+                        <td class="px-6 py-5 font-medium">Raqueta de Padel Wilson</td>
+                        <td class="px-6 py-5">Padel</td>
+                        <td class="px-6 py-5">$120.000</td>
+                        <td class="px-6 py-5">1 unidades</td>
+                        <td class="px-6 py-5">
+                            <span class="badge-bajo px-4 py-1 text-xs font-semibold rounded-full">Bajo</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <button class="text-blue-600 hover:text-blue-700 mr-4"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-600 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-5 font-mono text-sm">AGV-CAS-004</td>
+                        <td class="px-6 py-5 font-medium">Casco de motocicleta</td>
+                        <td class="px-6 py-5">Motocicleta</td>
+                        <td class="px-6 py-5">$75.500</td>
+                        <td class="px-6 py-5">1 unidades</td>
+                        <td class="px-6 py-5">
+                            <span class="badge-bajo px-4 py-1 text-xs font-semibold rounded-full">Bajo</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <button class="text-blue-600 hover:text-blue-700 mr-4"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-600 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-5 font-mono text-sm">DNS-MONO-004</td>
+                        <td class="px-6 py-5 font-medium">Mono traje de motocicleta</td>
+                        <td class="px-6 py-5">Motocicleta</td>
+                        <td class="px-6 py-5">$75.500</td>
+                        <td class="px-6 py-5">1 unidades</td>
+                        <td class="px-6 py-5">
+                            <span class="badge-bajo px-4 py-1 text-xs font-semibold rounded-full">Bajo</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <button class="text-blue-600 hover:text-blue-700 mr-4"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-600 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL NUEVO PRODUCTO ==================== -->
+    <div id="modalProducto" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl mx-4 overflow-hidden">
+            
+            <!-- Header del Modal -->
+            <div class="px-8 py-6 border-b flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-semibold">Nuevo Producto</h2>
+                    <p class="text-gray-500 text-sm">Completa el formulario para agregar un nuevo producto</p>
+                </div>
+                <button onclick="cerrarModalProducto()" class="text-3xl text-gray-400 hover:text-gray-600">×</button>
+            </div>
+
+            <div class="flex">
+                <!-- Formulario Izquierda -->
+                <div class="flex-1 p-8 space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre del Producto *</label>
+                            <input type="text" id="nombreProducto" placeholder="Ej: Balón de Fútbol Nike" 
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">SKU *</label>
+                            <input type="text" id="skuProducto" placeholder="Ej: NK-BAL-001" 
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Categoría *</label>
+                            <select id="categoriaProducto" class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+                                <option value="">Seleccionar</option>
+                                <option value="Fútbol">Fútbol</option>
+                                <option value="Running">Running</option>
+                                <option value="Tenis">Tenis</option>
+                                <option value="Ciclismo">Ciclismo</option>
+                                <option value="Boxeo">Boxeo</option>
+                                <option value="Basketball">Basketball</option>
+                                <option value="Fitness">Fitness</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Precio (COP) *</label>
+                            <input type="number" id="precioProducto" placeholder="0" 
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Stock Inicial *</label>
+                            <input type="number" id="stockProducto" placeholder="0" 
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+                        <textarea id="descripcionProducto" rows="3" placeholder="Describe las características del producto..." 
+                                  class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Proveedor</label>
+                        <input type="text" id="proveedorProducto" placeholder="Ej: Nike Sports Inc." 
+                               class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:border-[#9f1239]">
+                    </div>
+                </div>
+
+                <!-- Resumen Derecha -->
+                <div class="w-80 bg-gray-50 p-8 border-l">
+                    <h3 class="font-semibold text-lg mb-6">Resumen</h3>
+                    <div class="space-y-6 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Categoría:</span>
+                            <span id="resumenCategoria" class="font-medium">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Precio:</span>
+                            <span id="resumenPrecio" class="font-medium">$0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Stock:</span>
+                            <span id="resumenStock" class="font-medium">0 unidades</span>
+                        </div>
+                        <div class="flex justify-between border-t pt-4">
+                            <span class="text-gray-500 font-medium">Valor Total:</span>
+                            <span id="resumenValor" class="font-bold text-[#9f1239]">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <button onclick="guardarProducto()" 
+                                class="w-full bg-[#9f1239] text-white py-4 rounded-2xl font-semibold hover:bg-[#881337]">
+                            Guardar Producto
+                        </button>
+                        <button onclick="cerrarModalProducto()" 
+                                class="w-full mt-3 py-4 border border-gray-300 rounded-2xl font-medium text-gray-700 hover:bg-gray-50">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funciones del Modal
+        function abrirModalProducto() {
+            document.getElementById('modalProducto').classList.remove('hidden');
+            document.getElementById('modalProducto').classList.add('flex');
+        }
+
+        function cerrarModalProducto() {
+            document.getElementById('modalProducto').classList.add('hidden');
+            document.getElementById('modalProducto').classList.remove('flex');
+        }
+
+        function guardarProducto() {
+            alert("Producto guardado correctamente (simulación - se conectará con backend después)");
+            cerrarModalProducto();
+        }
+    </script>
+
+</body>
+</html>

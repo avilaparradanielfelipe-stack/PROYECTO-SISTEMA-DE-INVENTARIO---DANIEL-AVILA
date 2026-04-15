@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFit - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9f1239',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="trophy">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div>
+                <h1>StockFit</h1>
+                <p class="text-xs text-gray-400 -mt-1">Sistema de Inventario</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="menu-item active">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="inventario.html" class="menu-item">
+                <i class="fas fa-box"></i>
+                <span>Inventario</span>
+            </a>
+            <a href="usuarios.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-8 left-6 right-6">
+            <a href="index.html" class="menu-item text-red-400 hover:text-red-300">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="content">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+                <p class="text-gray-500">Resumen general del inventario deportivo</p>
+            </div>
+        </div>
+
+        <!-- Tarjetas KPI -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            
+            <!-- Total Productos -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between">
+                    <div class="w-12 h-12 bg-[#9f1239] text-white rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-box text-2xl"></i>
+                    </div>
+                    <span class="text-emerald-500 text-sm font-medium">+12%</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-4xl font-bold text-gray-900">5</h3>
+                    <p class="text-gray-500 mt-1">Total Productos</p>
+                </div>
+            </div>
+
+            <!-- Stock Bajo -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between">
+                    <div class="w-12 h-12 bg-red-500 text-white rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-2xl"></i>
+                    </div>
+                    <span class="text-red-500 text-sm font-medium">-3</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-4xl font-bold text-gray-900">5</h3>
+                    <p class="text-gray-500 mt-1">Stock Bajo</p>
+                </div>
+            </div>
+
+            <!-- Usuarios Activos -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between">
+                    <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <span class="text-emerald-500 text-sm font-medium">+5</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-4xl font-bold text-gray-900">3</h3>
+                    <p class="text-gray-500 mt-1">Usuarios Activos</p>
+                </div>
+            </div>
+
+            <!-- Valor Inventario -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between">
+                    <div class="w-12 h-12 bg-[#9f1239] text-white rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <span class="text-emerald-500 text-sm font-medium">+8%</span>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-4xl font-bold text-gray-900">$416,980</h3>
+                    <p class="text-gray-500 mt-1">Valor Inventario</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Productos con Stock Bajo -->
+            <div class="card p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-exclamation-triangle text-red-500"></i>
+                    <h2 class="text-xl font-semibold">Productos con Stock Bajo</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
+                        <div>
+                            <p class="font-medium">Balón de Fútbol Nike</p>
+                            <p class="text-sm text-gray-500">Fútbol</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-red-600 font-semibold">1 unidades</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
+                        <div>
+                            <p class="font-medium">Raqueta de Padel Wilson</p>
+                            <p class="text-sm text-gray-500">Padel</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-red-600 font-semibold">1 unidades</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actividad Reciente -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-6">Actividad Reciente</h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-2 h-2 mt-2 bg-emerald-500 rounded-full"></div>
+                        <div>
+                            <p class="font-medium">Nuevo producto agregado</p>
+                            <p class="text-sm text-gray-500">Zapatillas Adidas</p>
+                            <p class="text-xs text-gray-400 mt-1">Hace 5 min</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="w-2 h-2 mt-2 bg-emerald-500 rounded-full"></div>
+                        <div>
+                            <p class="font-medium">Stock actualizado</p>
+                            <p class="text-sm text-gray-500">Balón Basketball</p>
+                            <p class="text-xs text-gray-400 mt-1">Hace 15 min</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
