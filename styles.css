@@ -1,0 +1,139 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f8fafc;
+    color: #1e2937;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #0f172a;
+    position: fixed;
+    padding: 24px 20px;
+    color: #e2e8f0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar .logo .trophy {
+    width: 42px;
+    height: 42px;
+    background: #9f1239;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+}
+
+.sidebar h1 {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 6px;
+}
+
+.menu-item:hover {
+    background: #1e293b;
+    color: white;
+}
+
+.menu-item.active {
+    background: #9f1239;
+    color: white;
+}
+
+.content {
+    margin-left: 260px;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.btn-primary {
+    background: #9f1239;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background: #881337;
+    transform: translateY(-1px);
+}
+
+.table {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.badge-alto {
+    background: #86efac;
+    color: #166534;
+}
+
+.badge-medio {
+    background: #fde047;
+    color: #854d0e;
+}
+
+.badge-bajo {
+    background: #fda4af;
+    color: #9f1239;
+}
+
+input, select, textarea {
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0;
+    padding: 12px 16px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #9f1239;
+    box-shadow: 0 0 0 3px rgba(159, 18, 57, 0.1);
+}
+
+/* Login específico */
+.login-container {
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
